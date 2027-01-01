@@ -19,7 +19,7 @@ jobs:
     container:
       image: perldocker/perl-tester:5.42
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Build Dist
         run: >
           cpan-install-build-deps;
@@ -35,7 +35,7 @@ jobs:
     container:
       image: perldocker/perl-tester:5.42
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: oalders/install-ubi-action@v0.0.6
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -53,7 +53,7 @@ jobs:
     container:
       image: perldocker/perl-tester:5.42
     steps:
-      - uses: actions/checkout@v6 # codecov wants to be inside a Git repository
+      - uses: actions/checkout@v7 # codecov wants to be inside a Git repository
       - uses: actions/download-artifact@v8
         with:
           name: build_dir
@@ -129,7 +129,7 @@ jobs:
     name: Perl ${{ matrix.perl-version }} on ${{ matrix.os }}
     needs: build
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set Up Perl
         uses: shogo82148/actions-setup-perl@v1.42.0
         with:
@@ -167,7 +167,7 @@ jobs:
     name: Perl ${{ matrix.perl-version }} on ${{ matrix.os }}
     needs: build
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set Up Perl
         uses: shogo82148/actions-setup-perl@v1.42.0
         with:
